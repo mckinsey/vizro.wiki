@@ -17,7 +17,7 @@ _Source: https://github.com/mckinsey/vizro/pull/188_
 * prefer to use `""` as default value for optional fields which are `str`. These fields do not need to accept `None` values at all
 
 # `CapturedCallable` attributes
-_Source: https://github.com/mckinsey/vizro/pull/367#issuecomment-1994052080._
+_Source: https://github.com/mckinsey/vizro/pull/367#issuecomment-1994052080_
 
 when it comes to using `CapturedCallable` we should always prefer to use the highest-level interface possible to avoid delving into private/protected things. There's basically three categories of attributes here:
 * dunder attributes like `__call__` and `__getitem__`: these are the main point of entry to any callers and should be used wherever possible
