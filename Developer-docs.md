@@ -24,6 +24,6 @@ when it comes to using `CapturedCallable` we should always prefer to use the hig
 * protected attributes like `_function` and `_arguments`: ok to use if needed but will be removed or made into proper public things in due course, so put some thought into exactly what you're trying to do and whether you really need to use them or if you can already achieve it just with dunder attributes
 * private attributes like `__arguments`: you should never need to use these
 
-# `assert_component_equal`?
+# `assert_component_equal`
 
 See https://github.com/mckinsey/vizro/pull/195.
