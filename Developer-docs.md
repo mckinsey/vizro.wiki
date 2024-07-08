@@ -6,7 +6,7 @@ _Source: https://github.com/mckinsey/vizro/pull/151_
 Here's the rules for how we should write code so that paths are always correctly formed:
 - always use `dash.get_relative_path` to link to pages with `href` (see `_make_page_404_layout` example link)
 - always use `dash.get_relative_path(f"/{STATIC_URL_PREFIX}/..")` to refer to built-in assets in the `static` folder (see `_make_page_404_layout` example `html.Img`)
-- always use `dash.get_asset_url` to refer to things in the user `assets` folder (we don't have any examples of this at the moment outside docs)
+- always use `dash.get_asset_url` to refer to things in the user `assets` folder, e.g. the logo is done this way
 
 # `html.Div(hidden=True)` vs. `None`
 
