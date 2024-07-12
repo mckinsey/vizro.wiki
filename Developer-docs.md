@@ -1,5 +1,26 @@
 These are things which are useful to refer back to. At some point in the future they might make their way into a proper docs page on RTD. These notes can be rough and might not always be up to date. If it's a quick answer then put it inline here; if it's a longer read then just link to it.
 
+# How to run a Vizro app
+
+_Source: https://github.com/mckinsey/vizro/pull/580_
+
+**Development**
+
+`Vizro().build(dashboard).run()` and then `python app.py`, which is what we do across our docs. This only works while you're developing but I like recommending it as the first port of call for users because it's simple, quick and easy, like Vizro should be. There's no need to define `app`.
+
+**Deployment**
+
+```
+app = Vizro().build(dashboard)
+
+# If you also want it to run during development with python app.py you also need this:
+if __name__ == "__main__":
+    app.run()
+```
+and then e.g. `gunicorn app:app`. **The key change of this PR is that in this context there's no longer any need to define `server = app.dash.server`** (although that will still work).
+
+The integration tests in this repo do something a bit different but that's just due to some technicalities of how they run and so don't show a generally recommended pattern.
+
 # Link to a page, use an asset
 _Source: https://github.com/mckinsey/vizro/pull/151_
 
