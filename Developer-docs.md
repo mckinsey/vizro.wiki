@@ -74,7 +74,7 @@ You should **try to avoid long-lived** PRs. Tips to achieve this:
 * reviewers should try to review quickly (e.g. within a day). PR authors should remind reviewers if required
 * several long conversations on PRs and multiple rounds of reviewing can be slow and hard to follow. Consider just talking directly to the PR reviewers
 * for complex changes, raise a draft PR early for visibility of your work and to get initial comments and feedback. Talk to PR reviewers and other developers before and while you do the work rather than just waiting for a single "big bang" review when it's complete
-* merge a feature that's work in progress (e.g. code without tests) but keep it undocumented and ideally private (use `_`). This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
+* consider merging a feature that's work in progress (e.g. code without tests) so long as you keep it undocumented and ideally private (use `_`). This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
 
 Sometimes it's impossible to avoid long-lived PRs, e.g. for some big new features, large refactoring work, etc. This is ok. It just shouldn't be the norm.
 
