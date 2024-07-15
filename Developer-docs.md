@@ -61,41 +61,36 @@ We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/gith
 * `main` is the only long-lived branch and is always in a releasable state
 * `main` is a protected branch and cannot be committed to directly
 * contributions to `main` must go through a PR process
-* contributions must be up to date with `main` before merging (it's not possible to do otherwise)
-* PRs are merged using _Squash and merge_ (the only enabled option)
+* contributions must be up to date with `main` before merging
+* PRs are merged using _Squash and merge_
 
-To keep your PR in sync with `main` you can use [rebase or merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch). There are pros and cons to each, but basically the decision process is this: ask yourself "do I understand what update by rebase does and know it's a good idea to use it here?". If yes, then do it. If no, then update by merge instead. So if in doubt, just use merge (the default).
+To keep your PR in sync with `main` you can use [rebase or merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch). There are pros and cons to each method, but basically the decision process is this: ask yourself "do I understand what update by rebase does and think it's a good idea to use it here?". If yes, then do it. If no, then update by merge instead. So if in doubt, just use merge (the default).
 
-The main challenge with this system is that you should **try to avoid long-lived** PRs. Tips to achieve this:
-* keep code changes small. As a very general rule, it's better to have two small PRs rather than one big one. Consider [basing one feature off another](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches#working-with-branches)
-* make reviewers' lives easy, e.g. with a clear PR description, disciplined commit history (e.g. use rebase if you understand it), instructions on how to review
+You should **try to avoid long-lived** PRs. Tips to achieve this:
+* keep code changes small. As a very general rule, it's better to have two small PRs rather than one big one. Consider [basing one feature off another](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches#working-with-branches) to break your work down into more manageable chunks
+* make reviewers' lives easy, e.g. with a clear PR description, clean commit history (e.g. use rebase if you understand it), instructions on how to review
 * reviewers should try to review quickly (e.g. within a day). PR authors should remind reviewers if required
 * several long conversations on PRs and multiple rounds of reviewing can be slow and hard to follow. Consider just talking directly to the PR reviewers
+* for complex changes, raise a draft PR early for visibility of your work and to get initial comments and feedback. Talk to PR reviewers and other developers before and while you do the work rather than just waiting for a single "big bang" review when it's complete
+* merge a feature that's work in progress (e.g. code without tests) but keep it private (use `_`) and undocumented. This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
 
-Sometimes it's impossible to avoid long-lived PRs. This is ok. Just try to not do it too much.
+Sometimes it's impossible to avoid long-lived PRs, e.g. for some big new features, large refactoring work, etc. This is ok. It just shouldn't be the norm.
 
-## How do you handle big new features?
+For `main` to be in a state that's always releasable, it is vital to understand:
+> The source of truth for when something is released is the changelog.
 
-For some big new features, large refactoring work, etc. there can be a tension between these two requirements:
-1. `main` should always be in a releasable state
-2. avoid big PRs
+What this means is that WIP code **should not** have entries in the changelog in `main`. If 
 
-2 suggests that you should merge partially complete work to `main`, but 1 suggests that's not allowed. How to deal with this? 
+all PRs that merge _public_ code to `main` should have:
+* changelog entry if applicable
+* docs if applicable
+* tests if applicable
 
-The basic mechanism is _feature flags_ that allow an incomplete feature to be present in the codebase without being visible to users.
+Even though we should try to avoid it, it is possible to release a feature with minimal docs/tests and then improve them in future releases. But if a feature doesn't exist in the changelog then it doesn't really exist.
 
-For Vizro this is most easily achieved by making WIP code private with `_` in front of the relevant function names.
 Not public until it's in changelog/docs.
 Ulimtealy API defined by docs, not `_`
 
 What does it mean for a feature to be complete and ready to release?
 
-
-
-
-plan out in advance with reviewers the best way to structure your changes
-think how to break your changes down into smaller chunks
-
-
-If big refactor, fine to merge stuff into main if it’s private so long as *existing* tests pass (no need for new ones) - basically a feature flag to hide incomplete features 
 When stuff becomes public, need changelog, docs (even if minimal). Tests ideally but can be decided on case by case basis.
