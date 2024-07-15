@@ -57,6 +57,8 @@ See https://github.com/mckinsey/vizro/pull/195.
 
 # Process
 
+## Contribution flow
+
 We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). In short:
 * `main` is the only long-lived branch and is always in a releasable state
 * `main` is a protected branch and cannot be committed to directly
@@ -72,25 +74,14 @@ You should **try to avoid long-lived** PRs. Tips to achieve this:
 * reviewers should try to review quickly (e.g. within a day). PR authors should remind reviewers if required
 * several long conversations on PRs and multiple rounds of reviewing can be slow and hard to follow. Consider just talking directly to the PR reviewers
 * for complex changes, raise a draft PR early for visibility of your work and to get initial comments and feedback. Talk to PR reviewers and other developers before and while you do the work rather than just waiting for a single "big bang" review when it's complete
-* merge a feature that's work in progress (e.g. code without tests) but keep it private (use `_`) and undocumented. This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
+* merge a feature that's work in progress (e.g. code without tests) but keep it undocumented and ideally private (use `_`). This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
 
 Sometimes it's impossible to avoid long-lived PRs, e.g. for some big new features, large refactoring work, etc. This is ok. It just shouldn't be the norm.
 
-For `main` to be in a state that's always releasable, it is vital to understand:
-> The source of truth for when something is released is the changelog.
+Ideally, all the following happen on the same merge to `main` (as above, this doesn't prevent you opening _multiple_ PRs that point to a feature branch):
+* code is public
+* changelog
+* docs
+* tests
 
-What this means is that WIP code **should not** have entries in the changelog in `main`. If 
-
-all PRs that merge _public_ code to `main` should have:
-* changelog entry if applicable
-* docs if applicable
-* tests if applicable
-
-Even though we should try to avoid it, it is possible to release a feature with minimal docs/tests and then improve them in future releases. But if a feature doesn't exist in the changelog then it doesn't really exist.
-
-Not public until it's in changelog/docs.
-Ulimtealy API defined by docs, not `_`
-
-What does it mean for a feature to be complete and ready to release?
-
-When stuff becomes public, need changelog, docs (even if minimal). Tests ideally but can be decided on case by case basis.
+Sometimes it might not be feasible to achieve all of these in one merge to `main`. How then do we keep `main` always release-ready? The key is that **a feature is publicly available only when it is visible in documentation or changelog.** This is ultimately what defines our functionality, rather than the existence of source code or tests in our codebase. This means that it's ok to merge code to `main` that you are not yet happy for the general public to use, so long as it is not publicly documented. If such code is released then this is fine because the feature isn't yet publicly available. The important thing is to **not make documentation/changelog public until you are comfortable that the feature can be used**.
