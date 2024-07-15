@@ -79,9 +79,9 @@ You should **try to avoid long-lived** PRs. Tips to achieve this:
 Sometimes it's impossible to avoid long-lived PRs, e.g. for some big new features, large refactoring work, etc. This is ok. It just shouldn't be the norm.
 
 Ideally, all the following happen on the same merge to `main` (as above, this doesn't prevent you opening _multiple_ PRs that point to a feature branch):
-* code is public
+* source code
+* tests
 * changelog
 * docs
-* tests
 
-Sometimes it might not be feasible to achieve all of these in one merge to `main`. How then do we keep `main` always release-ready? The key is that **a feature is publicly available only when it is visible in documentation or changelog.** This is ultimately what defines our functionality, rather than the existence of source code or tests in our codebase. This means that it's ok to merge code to `main` that you are not yet happy for the general public to use, so long as it is not publicly documented and does not break existing functionality. If such code is released then this is fine because the feature isn't yet visible to users. The important thing is to **not make documentation/changelog public until you are comfortable that the feature can be used**.
+Sometimes it might not be feasible to achieve all of these in one merge to `main`. How then do we keep `main` always release-ready? The key is that **a feature is publicly available only when it is visible in documentation or changelog.** This is ultimately what defines our functionality, rather than the existence of source code or tests in our codebase. This means that it's ok to merge code to `main` that you are not yet happy for the general public to use, _so long as it is not publicly documented and does not break existing functionality_. If such code is released then this is fine because the feature isn't yet visible to users. The important thing is to **not make documentation/changelog public until you are comfortable that the feature can be used**.
