@@ -85,10 +85,12 @@ For some big new features, large refactoring work, etc. there can be a tension b
 The basic mechanism is _feature flags_ that allow an incomplete feature to be present in the codebase without being visible to users.
 
 For Vizro this is most easily achieved by making WIP code private with `_` in front of the relevant function names.
-
 Not public until it's in changelog/docs.
+Ulimtealy API defined by docs, not `_`
 
 What does it mean for a feature to be complete and ready to release?
+
+
 
 
 plan out in advance with reviewers the best way to structure your changes
