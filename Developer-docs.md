@@ -66,7 +66,7 @@ We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/gith
 * contributions must be up to date with `main` before merging
 * PRs are merged using _Squash and merge_
 
-To keep your PR in sync with `main` you can use [rebase or merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch). There are pros and cons to each method, but basically the decision process is this: ask yourself "do I understand what update by rebase does and think it's a good idea to use it here?". If yes, then do it. If no, then update by merge instead. So if in doubt, just use merge (the default).
+To keep your PR in sync with `main` you can use [rebase or merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch). There are pros and cons to each method. Rebasing rewrites commit history, which can make it cleaner but complicate thingss if there are multiple contributors to a branch. Ask yourself "do I understand what update by rebase does and think it's a good idea to use it here?". If yes, then do it. If no, then update by merge instead. So if in doubt, just use merge (the default).
 
 You should **try to avoid long-lived** PRs. Tips to achieve this:
 * keep code changes small. As a very general rule, it's better to have two small PRs rather than one big one. Consider [basing one feature off another](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches#working-with-branches) to break your work down into more manageable chunks
@@ -74,7 +74,7 @@ You should **try to avoid long-lived** PRs. Tips to achieve this:
 * reviewers should try to review quickly (e.g. within a day). PR authors should remind reviewers if required
 * several long conversations on PRs and multiple rounds of reviewing can be slow and hard to follow. Consider just talking directly to the PR reviewers
 * for complex changes, raise a draft PR early for visibility of your work and to get initial comments and feedback. Talk to PR reviewers and other developers before and while you do the work rather than just waiting for a single "big bang" review when it's complete
-* consider merging a feature that's work in progress (e.g. code without tests) so long as you keep it undocumented and ideally private (use `_`). This is effectively a _feature flag_ that allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
+* consider merging a feature that's work in progress (e.g. code without tests) so long as you keep it undocumented and ideally private (use `_`). This allows an incomplete feature to be present in the codebase without being visible to users. Only do this sparingly or things get confusing though
 
 Sometimes it's impossible to avoid long-lived PRs, e.g. for some big new features, large refactoring work, etc. This is ok. It just shouldn't be the norm.
 
