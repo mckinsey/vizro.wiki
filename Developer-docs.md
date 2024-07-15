@@ -1,6 +1,10 @@
 These are things which are useful to refer back to. At some point in the future they might make their way into a proper docs page on RTD. These notes can be rough and might not always be up to date. If it's a quick answer then put it inline here; if it's a longer read then just link to it.
 
-# How to run a Vizro app
+***
+
+# Technical
+
+## How to run a Vizro app
 
 _Source: https://github.com/mckinsey/vizro/pull/580_
 
@@ -21,7 +25,7 @@ and then e.g. `gunicorn app:app`. **The key change of this PR is that in this co
 
 The integration tests in this repo do something a bit different but that's just due to some technicalities of how they run and so don't show a generally recommended pattern.
 
-# Link to a page, use an asset
+## Link to a page, use an asset
 _Source: https://github.com/mckinsey/vizro/pull/151_
 
 Here's the rules for how we should write code so that paths are always correctly formed:
@@ -29,7 +33,7 @@ Here's the rules for how we should write code so that paths are always correctly
 - always use `dash.get_relative_path(f"/{STATIC_URL_PREFIX}/..")` to refer to built-in assets in the `static` folder (see `_make_page_404_layout` example `html.Img`)
 - always use `dash.get_asset_url` to refer to things in the user `assets` folder, e.g. the logo is done this way
 
-# `html.Div(hidden=True)` vs. `None`
+## `html.Div(hidden=True)` vs. `None`
 
 _Source: https://github.com/mckinsey/vizro/pull/188_
 
@@ -48,3 +52,7 @@ when it comes to using `CapturedCallable` we should always prefer to use the hig
 # `assert_component_equal`
 
 See https://github.com/mckinsey/vizro/pull/195.
+
+***
+
+# Process
