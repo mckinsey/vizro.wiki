@@ -41,7 +41,7 @@ _Source: https://github.com/mckinsey/vizro/pull/188_
 * prefer to use `html.Div(hidden=True)` over `None` in the case that we do need to refer to the element (basically when you do set an `id`). e.g. `html.Div(hidden=True, id="nav_panel_outer")`. Generally these can be identified by the fact that `build` return values have a type like `_NavBuildType`
 * prefer to use `""` as default value for optional fields which are `str`. These fields do not need to accept `None` values at all
 
-# `CapturedCallable` attributes
+## `CapturedCallable` attributes
 _Source: https://github.com/mckinsey/vizro/pull/367#issuecomment-1994052080_
 
 when it comes to using `CapturedCallable` we should always prefer to use the highest-level interface possible to avoid delving into private/protected things. There's basically three categories of attributes here:
@@ -49,10 +49,51 @@ when it comes to using `CapturedCallable` we should always prefer to use the hig
 * protected attributes like `_function` and `_arguments`: ok to use if needed but will be removed or made into proper public things in due course, so put some thought into exactly what you're trying to do and whether you really need to use them or if you can already achieve it just with dunder attributes
 * private attributes like `__arguments`: you should never need to use these
 
-# `assert_component_equal`
+## `assert_component_equal`
 
 See https://github.com/mckinsey/vizro/pull/195.
 
 ***
 
 # Process
+
+We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). In short:
+* `main` is the only long-lived branch and is always in a releasable state
+* `main` is a protected branch and cannot be committed to directly
+* contributions to `main` must go through a PR process
+* contributions must be up to date with `main` before merging (it's not possible to do otherwise)
+* PRs are merged using _Squash and merge_ (the only enabled option)
+
+To keep your PR in sync with `main` you can use [rebase or merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch). There are pros and cons to each, but basically the decision process is this: ask yourself "do I understand what update by rebase does and know it's a good idea to use it here?". If yes, then do it. If no, then update by merge instead. So if in doubt, just use merge (the default).
+
+The main challenge with this system is that you should **try to avoid long-lived** PRs. Tips to achieve this:
+* keep code changes small. As a very general rule, it's better to have two small PRs rather than one big one. Consider [basing one feature off another](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches#working-with-branches)
+* make reviewers' lives easy, e.g. with a clear PR description, disciplined commit history (e.g. use rebase if you understand it), instructions on how to review
+* reviewers should try to review quickly (e.g. within a day). PR authors should remind reviewers if required
+* several long conversations on PRs and multiple rounds of reviewing can be slow and hard to follow. Consider just talking directly to the PR reviewers
+
+Sometimes it's impossible to avoid long-lived PRs. This is ok. Just try to not do it too much.
+
+## How do you handle big new features?
+
+For some big new features, large refactoring work, etc. there can be a tension between these two requirements:
+1. `main` should always be in a releasable state
+2. avoid big PRs
+
+2 suggests that you should merge partially complete work to `main`, but 1 suggests that's not allowed. How to deal with this? 
+
+The basic mechanism is _feature flags_ that allow an incomplete feature to be present in the codebase without being visible to users.
+
+For Vizro this is most easily achieved by making WIP code private with `_` in front of the relevant function names.
+
+Not public until it's in changelog/docs.
+
+What does it mean for a feature to be complete and ready to release?
+
+
+plan out in advance with reviewers the best way to structure your changes
+think how to break your changes down into smaller chunks
+
+
+If big refactor, fine to merge stuff into main if it’s private so long as *existing* tests pass (no need for new ones) - basically a feature flag to hide incomplete features 
+When stuff becomes public, need changelog, docs (even if minimal). Tests ideally but can be decided on case by case basis.
