@@ -53,6 +53,55 @@ when it comes to using `CapturedCallable` we should always prefer to use the hig
 * protected attributes like `_function` and `_arguments`: ok to use if needed but will be removed or made into proper public things in due course, so put some thought into exactly what you're trying to do and whether you really need to use them or if you can already achieve it just with dunder attributes
 * private attributes like `__arguments`: you should never need to use these
 
+## Static vs Dynamic Data
+_Source: https://vizro.readthedocs.io/en/stable/pages/user-guides/data/_
+
+This sum-up can help you to quickly decide what Vizro data type and configuration to use in your future examples.
+
+**Static data:**
+ - **When to use:** Use for data that does not need to be reloaded while the dashboard is running.
+ - **Production ready:** 🟢 
+ - **Performances:** 🟢 
+ - **Limitations:** Data can only be reloaded/refreshed by restarting the dashboard app.
+ - **Use cases:** Any time when your data does not need to be reloaded while the dashboard is running.
+
+**Dynamic data:**
+ - **When to use:** Use for data that does need to be reloaded while the dashboard is running.
+ - **Production ready:** 🟠  The reason is performance that might degrade you app.
+ - **Performances:** 🟠  Your dashboard performance may suffer if: (Use the cache to solve the problem.)
+   - loading your data is a slow operation or 
+   - you have many figures that use dynamic data or 
+   - many users use the app at the same time.
+ - **Limitations:** Performances
+ - **Use cases:** When loading your data is fast operation and you strictly have to get the really latest results from the data source: For example:
+   - Displaying the results from the just finished workflow triggered by the user. (e.g. some model interaction flow).
+   - Repetitive reading logs from the file.
+   - Chat apps.
+
+**Dynamic data with cache:**
+ - **When to use:** Use to improve app performances when the dynamic data is used. Use it only in a case you don't need the really latest data to be always displayed.
+ - **Production ready:** SimpleCache: 🔴   FileSystemCache: 🟢   and RedisCache: 🟢 
+ - **Performances:** SimpleCache: 🟢   FileSystemCache: 🟠   and RedisCache: 🟢 
+ - **Limitations:** Loaded/displayed data is old for the timeout (user specified) number of seconds, which means that real data (from its source) and the displayed one can differ.
+ - **Use cases:** When loading your data is slow operation or you don't have to get the really latest results from the data source: For example:
+   - The forecast app (because you don't need the latest results),
+   - The data that presents searching engine results.
+   - Use it to reduce the number of external API calls (especially if you pay per API call).
+
+**Parametrised dynamic data:**
+ - **When to use:** Use when the entire data source, or its version, or its chunk that will be loaded into the app should depends on the user's UI input.
+ - **Production ready:** Same as Dynamic data
+ - **Performances:** Same as Dynamic data
+ - **Limitations:** Same as Dynamic data + filter/parameter options are not natively updated according to the newly loaded data.
+ - **Use cases:** For example:
+   - Selecting the source from where the data is going to be retrieved (e.g. selecting between: linkedin_result, twitter_results, instagram_results options).
+   - Displaying a certain version of the model interaction results.
+   - Displaying a only a chunk of the big data (where the concrete chunk depends on the user's input).
+
+P.S. Parametrised data loading is compatible with caching. The cache uses memoization, so that the dynamic data function's arguments are included in the cache key.
+Pros/Cons between using the Parametrised dynamic data with or without the cache are the same as pros/cons between the Dynamic data with and without the cache which is presented above.
+
+
 ## `assert_component_equal`
 
 See https://github.com/mckinsey/vizro/pull/195.
