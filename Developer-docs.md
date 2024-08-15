@@ -4,6 +4,10 @@ These are things which are useful to refer back to. At some point in the future 
 
 # Technical
 
+## Templates for plotly figures
+
+See https://github.com/mckinsey/vizro/pull/615.
+
 ## Page loading
 
 See https://github.com/mckinsey/vizro/pull/598#pullrequestreview-2200302196.
