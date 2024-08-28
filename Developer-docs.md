@@ -6,7 +6,9 @@ These are things which are useful to refer back to. At some point in the future 
 
 ## Templates for plotly figures
 
-See https://github.com/mckinsey/vizro/pull/615.
+See https://github.com/mckinsey/vizro/pull/615. Then altered slightly by:
+* https://github.com/mckinsey/vizro/pull/649
+* https://github.com/mckinsey/vizro/pull/662
 
 ## Page loading
 
