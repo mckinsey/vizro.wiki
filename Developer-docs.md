@@ -4,6 +4,38 @@ These are things which are useful to refer back to. At some point in the future 
 
 # Technical
 
+## How Vizro resources are served
+
+_Source: https://github.com/mckinsey/vizro/pull/775_
+
+When `serve_locally=True` (the default), Dash serves component library resources (generally CSS and JS) through the Flask server using the `_dash-component-suites` route.
+* For Vizro library components (currently just KPI cards), this should happen _when Vizro is imported_.
+* For Vizro framework components (everything else), this should happen _only when `Vizro()` is instantiated_. 
+
+This makes our footprint as small as possible and ensures there's reduced risk of CSS name clash when someone wants to use Vizro just as a library but doesn't instantiate `Vizro()` (not common at all now, but maybe will be in the future).
+
+When `serve_locally=False`, Dash switches to serving resources through `external_url`, where it's specified. For Vizro components we use jsDeliver as a CDN for this.
+
+A few complications:
+* files that aren't CSS/JS (e.g. fonts, maps) can still be served through the same routes but should not have a `<script>` or `<link>` in the HTML source. This is achieved with `dynamic=True`
+* the CDN minifies CSS/JS files automatically, but some we have minified manually ourselves (currently just `vizro-bootstrap.min.css`)
+* it's not possible to serve JS as modules this way, which means we can't easily do `import/export` in them 
+
+In future:
+* when we release vizro-bootstrap, nothing changes for Vizro framework. Pure Dash users would treat it like any other bootstrap theme i.e. set it through `external_stylesheets` that points to the stylesheet on our CDN or download the file to their own `assets` folder. We'd have a shortcut for this like `vizro.theme` or do it through bootswatch if that's possible.
+* ideally we would webpack our JS and ship the `.min.js` rather than just relying on the CDN to minify it. This would let us write "proper" rather than just in-browser JS and mean we benefit from tree-shaking etc. rather than just minification that the CDN does. In reality the optimisations would make very little difference to performance, but it's kind of the "right" way to do things. It's more effort than it's worth to set up at the moment, but if we end up maintaining a bigger JS codebase we might do it
+* vizro-boostrap.css map file + all the SASS should live in the repo so that it can be handled correctly through developer tools in a browser
+
+The order Dash inserts stylesheets is always:
+1. `external_stylesheets`
+2. library stylesheets as we add on `import vizro`
+3. stylesheets added through `append_css` as we do in `Vizro()`
+4. user assets (also go through `append_css` but only when server gets its first request)
+
+The problem was that `figures.css` was served in stage 2 and therefore could come before `vizro-bootstrap.min.css`. I hoped this wouldn't cause any issues but unfortunately it did...
+
+So now what we do is _remove the library stylesheets_ in `Vizro()` and then add them using the framework's `append_css` mechanism. This means that `vizro-boostrap.min.css` always comes first for a framework user because we sort the stylesheets added in stage 3 to put it first (the rest are in alphabetical order). For a Dash user, it will be specified using `external_stylesheets` so always come first anyway.
+
 ## Templates for plotly figures
 
 See https://github.com/mckinsey/vizro/pull/615. Then altered slightly by:
