@@ -242,7 +242,7 @@ We mark things as deprecated using `typing_extensions.deprecated`, which unlike 
 
 **Tests**
 
-* Where feasible and worth the effort to do so, copy and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Write new tests to check `FutureWarning` is emitted where expected and otherwise filter out `FutureWarning` to ensure the old tests still pass. Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead.
+* Where feasible and worth the effort to do so, copy and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Write new tests to check `FutureWarning` is emitted where expected and otherwise filter out `FutureWarning` to ensure the old tests still pass. Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead. This will make it easier to remove the legacy features in future without needing to rewrite tests.
 * Update all other tests to use new API until no `FutureWarning`s are raised
 * There's never any need to test for _absence_ of deprecation warning since tests will automatically fail if unexpected warnings are raised as all warnings are elevated to error by default
 
