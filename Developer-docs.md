@@ -226,6 +226,10 @@ Note this _does not_ cause a problem with mypy by default thanks to the [`init_t
 
 # Process
 
+## Deprecations
+
+See https://github.com/mckinsey/vizro/pull/1098.
+
 ## Contribution flow
 
 We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). In short:
