@@ -238,6 +238,8 @@ Any changes must include the word `legacy` and/or `deprecat*` (e.g. `deprecation
 
 Emit `FutureWarning` rather than `DeprecationWarning` to ensure users see the message. Warning message should be short and sweet and ideally include strategy for resolution ("to ensure future compatibility...") or a link to it in the docs if it's too long to explain in a short message.
 
+We mark things as deprecated using `typing_extensions.deprecated`, which unlike `typing.deprecated` supports runtime checks - see [PEP 702](https://peps.python.org/pep-0702/). If `typing_extensions` stops supporting this then we would instead use [`Deprecated`](https://pypi.org/project/Deprecated/).
+
 **Tests**
 
 * Where feasible and worth the effort to do so, copy and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Write new tests to check `FutureWarning` is emitted where expected and otherwise filter out `FutureWarning` to ensure the old tests still pass. Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead.
@@ -250,7 +252,7 @@ All examples should change to use the new API.
 
 **Documentation**
 
-- We have a single page listing deprecations/breaking changes in the API reference. Descriptions should be short and sweet and mirror `FutureWarning` messages _without strategy for resolution_. (Is this unhelpful and overly strict interpretation of diataxis? Maybe)
+- We have a single page listing deprecations/breaking changes in the API reference. Descriptions should mirror `FutureWarning` messages but there's more space to expand if needed.
 - Narrative docs can, but do not have to, mention deprecations/breaking changes and resolution strategy where relevant. They should always link to the deprecations/breaking changes API reference page.
 - Maybe in future we'll have a more "how to" migration guide also to ease the upgrade to 0.2.0, but I don't imagine it will be very difficult. Could maybe also have some "what's new in 0.2.0" post.
 - Deprecated API remains in the API reference but links to the new one.
