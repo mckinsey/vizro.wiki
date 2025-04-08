@@ -256,6 +256,10 @@ All examples should change to use the new API.
 - Deprecated API remains in the API reference but links to the new one.
 - Just like with Examples, all other references to the old API should be updated to use the new one.
 
+**Changelog**
+
+Entry goes in "Deprecate" category.
+
 ## Contribution flow
 
 We follow [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow). In short:
