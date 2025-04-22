@@ -290,3 +290,12 @@ Ideally, all the following happen on the same merge to `main` (as above, this do
 * docs
 
 Sometimes it might not be feasible to achieve all of these in one merge to `main`. How then do we keep `main` always release-ready? The key is that **a feature is publicly available only when it is visible in documentation or changelog.** This is ultimately what defines our functionality, rather than the existence of source code or tests in our codebase. This means that it's ok to merge code to `main` that you are not yet happy for the general public to use, _so long as it is not publicly documented and does not break existing functionality_. If such code is released then this is fine because the feature isn't yet visible to users. The important thing is to **not make documentation/changelog public until you are comfortable that the feature can be used**.
+
+# Docs
+
+## Code examples
+
+* Only add an id when it's actually required
+* Leave out targets if the control/action is supposed to apply to all components on screen anyway
+* Don't add controls unless they’re necessary to showcase the feature
+* Keep component usage minimal—no need to include multiple components if they don’t contribute to the example and feel free to just use a Card if the components are not displayed
