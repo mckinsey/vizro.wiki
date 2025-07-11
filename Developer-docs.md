@@ -57,7 +57,7 @@ Here's the simplified callback flow when the page loads or refreshes:
 3. **If there are `show_in_url` controls:**  
    - URL query parameter and control values update each other (URL params take the precedence in this process).
 4. **If control values (like Slider/RangeSlider) come from the URL:**  
-   - `update_slider_values` / `update_range_slider_values` sync the numeric input fields.  
+   - `update_slider_values` / `update_range_slider_values` sync the numeric text input fields.  
 5. **Dropdown and checklist "select all" sync after the URL**  
    - `update_dropdown_select_all` and `update_checklist_select_all` trigger to sync the `select-all` option in case the `value` is changed through the URL.
 6. **HTTP: `on page load`**  
