@@ -46,6 +46,32 @@ See https://github.com/mckinsey/vizro/pull/615. Then altered slightly by:
 
 See https://github.com/mckinsey/vizro/pull/598#pullrequestreview-2200302196.
 
+Here's the simplified callback flow when the page loads or refreshes:
+
+1. **HTTP: `page build`**  
+   - All Vizro models return output from their `build` method.  
+   - This is fast because `build` doesn't rely on the data frame loading.  
+   - Dynamic components return a placeholder to be filled later by `on page load`.  
+   - They must return default original/initial values so persistence can work properly.  
+2. **Client-side persistence is applied.**
+3. **If there are `show_in_url` controls:**  
+   - URL values override the previous control values.
+   - Control values sync with the URL.  
+4. **If control values (like Slider/RangeSlider) come from the URL:**  
+   - `update_slider_values` / `update_range_slider_values` sync the numeric input fields.  
+5. **Dropdown and checklist "select all" sync after the URL**  
+   - `update_dropdown_select_all` and `update_checklist_select_all` trigger to sync the `select-all` option in case the `value` is changed through the URL.
+6. **HTTP: `on page load`**  
+   - Dynamic placeholder components turn into a loading state.  
+   - All current control values are sent to the server.  
+   - All dynamic components get updated and replace the earlier placeholders.  
+   - Dynamic Vizro models return output from their `__call__` method.  
+   - This step may take time because it loads and processes the data frame.  
+   - It updates dynamic content (e.g. charts, cards, or control options).  
+7. **Dropdown and checklist "select all" sync again after the OPL**  
+   - `update_dropdown_select_all` and `update_checklist_select_all` trigger to sync the `select-all` option in case the `options` is changed.
+
+
 ## How to run a Vizro app
 
 _Source: https://github.com/mckinsey/vizro/pull/580_
