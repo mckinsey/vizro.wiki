@@ -55,8 +55,7 @@ Here's the simplified callback flow when the page loads or refreshes:
    - They must return default original/initial values so persistence can work properly.  
 2. **Client-side persistence is applied.**
 3. **If there are `show_in_url` controls:**  
-   - URL values override the previous control values.
-   - Control values sync with the URL.  
+   - URL query parameter and control values update each other (URL params take the precedence in this process).
 4. **If control values (like Slider/RangeSlider) come from the URL:**  
    - `update_slider_values` / `update_range_slider_values` sync the numeric input fields.  
 5. **Dropdown and checklist "select all" sync after the URL**  
