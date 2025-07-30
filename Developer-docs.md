@@ -335,6 +335,7 @@ Whenever possible, use **Dash Bootstrap Components (DBC)** when adding new model
 If no suitable DBC components exists, you may use alternatives such as **dash-mantine-components**. However, in that case, you must include the necessary CSS in our static folder so the components match the Vizro design. When writing custom CSS, always use **Bootstrap variables only**.
 
 **CSS Variables**
+
 In the coming weeks, we'll phase out the use of QB design variables and switch entirely to **Bootstrap variables**. This simplifies theming and ensures all variables are publicly documented and easier to work with.
 Going forward, only use Bootstrap variables.
 A mapping table from QB design variables to Bootstrap variables is provided below and will be updated regularly.
