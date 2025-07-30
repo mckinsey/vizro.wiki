@@ -324,3 +324,32 @@ Sometimes it might not be feasible to achieve all of these in one merge to `main
 * Leave out targets if the control/action is supposed to apply to all components on screen anyway
 * Don't add controls unless they’re necessary to showcase the feature
 * Keep component usage minimal—no need to include multiple components if they don’t contribute to the example and feel free to just use a Card if the components are not displayed
+
+# CSS Guidelines
+
+To enable global theming in the future, we need to take a consistent approach - both in how we use components and how we apply CSS variables.
+
+**Component Usage**
+
+Whenever possible, use **Dash Bootstrap Components (DBC)** when adding new models to our library. These components are automatically styled via the `vizro-bootstrap` stylesheet.
+If no suitable DBC components exists, you may use alternatives such as **dash-mantine-components**. However, in that case, you must include the necessary CSS in our static folder so the components match the Vizro design. When writing custom CSS, always use **Bootstrap variables only**.
+
+**CSS Variables**
+In the coming weeks, we'll phase out the use of QB design variables and switch entirely to **Bootstrap variables**. This simplifies theming and ensures all variables are publicly documented and easier to work with.
+Going forward, only use Bootstrap variables.
+A mapping table from QB design variables to Bootstrap variables is provided below and will be updated regularly.
+
+
+| QB Design Variable        | Bootstrap Variable              |
+|---------------------------|---------------------------------|
+| `--border-subtleAlpha01`  | `--bs-border-color`             |
+| `--border-subtleAlpha02`  | `--bs-border-color-translucent` |
+| `--fill-active`           | `--bs-primary`                  |
+| `--fill-primary`          | `--bs-primary`                  |
+| `--fill-secondary`        | `--bs-secondary`                |
+| `--text-disabled`         | `--bs-tertiary-color`           |
+| `--text-primary`          | `--bs-primary`                  |
+| `--text-primaryHover`     | `--bs-primary-text-emphasis`    |
+| `--text-secondary`        | `--bs-secondary`                |
+
+
