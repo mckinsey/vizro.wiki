@@ -345,6 +345,8 @@ A mapping table from QB design variables to Bootstrap variables is provided belo
 |---------------------------|---------------------------------|
 | `--border-subtleAlpha01`  | `--bs-border-color`             |
 | `--border-subtleAlpha02`  | `--bs-border-color-translucent` |
+| `--elevation-0`           | `--bs-box-shadow-sm`            |
+| `--elevation-1`           | `--bs-box-shadow`               |
 | `--fill-active`           | `--bs-primary`                  |
 | `--fill-primary`          | `--bs-primary`                  |
 | `--fill-secondary`        | `--bs-secondary`                |
