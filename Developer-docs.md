@@ -340,19 +340,25 @@ In the coming weeks, we'll phase out the use of QB design variables and switch e
 Going forward, only use Bootstrap variables.
 A mapping table from QB design variables to Bootstrap variables is provided below and will be updated regularly.
 
-
-| QB Design Variable        | Bootstrap Variable              |
-|---------------------------|---------------------------------|
-| `--border-subtleAlpha01`  | `--bs-border-color`             |
-| `--border-subtleAlpha02`  | `--bs-border-color-translucent` |
-| `--elevation-0`           | `--bs-box-shadow-sm`            |
-| `--elevation-1`           | `--bs-box-shadow`               |
-| `--fill-active`           | `--bs-primary`                  |
-| `--fill-primary`          | `--bs-primary`                  |
-| `--fill-secondary`        | `--bs-secondary`                |
-| `--text-disabled`         | `--bs-tertiary-color`           |
-| `--text-primary`          | `--bs-primary`                  |
-| `--text-primaryHover`     | `--bs-primary-text-emphasis`    |
-| `--text-secondary`        | `--bs-secondary`                |
+QB Design Variable | Bootstrap Variable
+-- | --
+--border-disabled | --bs-tertiary-color
+--border-hover | --bs-primary
+--border-subtleAlpha01 | --bs-border-color
+--border-subtleAlpha02 | --bs-border-color-translucent
+--border-selected | --bs-primary-text-emphasis
+--elevation-0 | --bs-box-shadow-sm
+--elevation-1 | --bs-box-shadow
+--fill-active | --bs-primary
+--fill-hoverSelected | --bs-primary-text-emphasis
+--fill-primary | --bs-primary
+--fill-secondary | --bs-secondary
+--fill-subtle | --bs-tertiary-color
+--focus | --bs-focus-ring-color
+--focus-color | --bs-focus-ring-color
+--surfaces-bg01 | --bs-secondary-bg
+--surfaces-bg02 | --bs-tertiary-bg
+--surfaces-bg03 | --bs-body-bg
+--text-disabled |  
 
 
