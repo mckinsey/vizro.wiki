@@ -344,11 +344,13 @@ QB Design Variable | Bootstrap Variable
 -- | --
 --border-disabled | --bs-tertiary-color
 --border-hover | --bs-primary
+--border-selected | --bs-primary-text-emphasis
 --border-subtleAlpha01 | --bs-border-color
 --border-subtleAlpha02 | --bs-border-color-translucent
---border-selected | --bs-primary-text-emphasis
+--dropdown-label-bg | --bs-tertiary-bg
 --elevation-0 | --bs-box-shadow-sm
 --elevation-1 | --bs-box-shadow
+--field-enabled | --bs-primary-bg-subtle
 --fill-active | --bs-primary
 --fill-hoverSelected | --bs-primary-text-emphasis
 --fill-primary | --bs-primary
@@ -356,8 +358,11 @@ QB Design Variable | Bootstrap Variable
 --fill-subtle | --bs-tertiary-color
 --focus | --bs-focus-ring-color
 --focus-color | --bs-focus-ring-color
+--primary-100 | --bs-gray-900
+--primary-900 | --bs-gray-100
+--stateOverlays-selected | --bs-primary-bg-subtle
+--stateOverlays-selectedHover | --bs-border-transluscent
 --surfaces-bg01 | --bs-secondary-bg
 --surfaces-bg02 | --bs-tertiary-bg
 --surfaces-bg03 | --bs-body-bg
---field-enabled | --bs-primary-bg-subtle
-
+--surfaces-bg-card | --bs-primary-bg-subtle
