@@ -359,5 +359,5 @@ QB Design Variable | Bootstrap Variable
 --surfaces-bg01 | --bs-secondary-bg
 --surfaces-bg02 | --bs-tertiary-bg
 --surfaces-bg03 | --bs-body-bg
-
+--field-enabled | --bs-primary-bg-subtle
 
