@@ -253,7 +253,7 @@ Note this _does not_ cause a problem with mypy by default thanks to the [`init_t
 
 ## Deprecations
 
-See https://github.com/mckinsey/vizro/pull/1098 for an example.
+See https://github.com/mckinsey/vizro/pull/1377 for examples.
 
 **Code**
 
@@ -261,15 +261,24 @@ Any changes must include the word `legacy` and/or `deprecat*` (e.g. `deprecation
 
 **Warnings**
 
-Emit `FutureWarning` rather than `DeprecationWarning` to ensure users see the message. Warning message should be short and sweet and ideally include strategy for resolution ("to ensure future compatibility...") or a link to it in the docs if it's too long to explain in a short message.
+Emit `FutureWarning` rather than `DeprecationWarning` to ensure users see the message. Warning message should be:
+- short and sweet
+- where possible, include one-line strategy for resolution in imperative tense ("replace x with y")
+- state version where breaking change will be released
+- link to relevant section of docs page on deprecations
 
-We mark things as deprecated using `typing_extensions.deprecated`, which unlike `typing.deprecated` supports runtime checks - see [PEP 702](https://peps.python.org/pep-0702/). If `typing_extensions` stops supporting this then we would instead use [`Deprecated`](https://pypi.org/project/Deprecated/).
+How to emit these warnings:
+- for a class/function/model, `typing_extensions.deprecated`, which unlike `typing.deprecated` supports runtime checks - see [PEP 702](https://peps.python.org/pep-0702/). If `typing_extensions` stops supporting this then we would instead use [`Deprecated`](https://pypi.org/project/Deprecated/). The message appears automatically in the API docs. We can use Markdown here so the docs version works nicely so long as the warning is still readable when raised in the console. Use absolute link to deprecation docs section.
+- for a field, use `make_deprecated_field_warning` validator (message only shown in console, link to deprecation docs section is absolute). The message doesn't show in API docs so you must write one manually in the `description` and/or docstring using "❗Deprecated: <message>" (message shown in docs so use Markdown, link to deprecation docs section is relative). Don't mark field as `deprecated` since it only affects the JSON schema and raises unwanted warnings when looking through model attributes.
+- for warning message only shown at runtime and not in API docs, message should be optimised for console, link to deprecation docs section is absolute.
+
+Make sure you get the `stacklevel` right for warnings so the message raised in console points to the right line of code that triggers the warning.
 
 **Tests**
 
 * Where feasible and worth the effort to do so, copy and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Write new tests to check `FutureWarning` is emitted where expected and otherwise filter out `FutureWarning` to ensure the old tests still pass. Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead. This will make it easier to remove the legacy features in future without needing to rewrite tests.
-* Update all other tests to use new API until no `FutureWarning`s are raised
-* There's never any need to test for _absence_ of deprecation warning since tests will automatically fail if unexpected warnings are raised as all warnings are elevated to error by default
+* Update all other tests to use new API until no `FutureWarning`s are raised. Any ignores still required should be done in minimal way and not using global ignore.
+* There's never any need to test for _absence_ of deprecation warning since tests will automatically fail if unexpected warnings are raised as all warnings are elevated to error by default.
 
 **Examples**
 
