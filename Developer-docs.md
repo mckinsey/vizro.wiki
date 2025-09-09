@@ -265,7 +265,7 @@ Emit `FutureWarning` rather than `DeprecationWarning` to ensure users see the me
 - short and sweet
 - where possible, include one-line strategy for resolution in imperative tense ("replace x with y")
 - state version where breaking change will be released
-- link to relevant section of docs page on deprecations
+- link to relevant section of docs page on deprecations (unless this doesn't exist, which should only be the case for very insignificant deprecations)
 
 How to emit these warnings:
 - for a class/function/model, `typing_extensions.deprecated`, which unlike `typing.deprecated` supports runtime checks - see [PEP 702](https://peps.python.org/pep-0702/). If `typing_extensions` stops supporting this then we would instead use [`Deprecated`](https://pypi.org/project/Deprecated/). The message appears automatically in the API docs. We can use Markdown here so the docs version works nicely so long as the warning is still readable when raised in the console. Use absolute link to deprecation docs section.
