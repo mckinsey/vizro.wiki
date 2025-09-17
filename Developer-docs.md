@@ -276,7 +276,10 @@ Make sure you get the `stacklevel` right for warnings so the message raised in c
 
 **Tests**
 
-* Where feasible and worth the effort to do so, copy and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Write new tests to check `FutureWarning` is emitted where expected and otherwise filter out `FutureWarning` to ensure the old tests still pass. Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead. This will make it easier to remove the legacy features in future without needing to rewrite tests.
+* Where feasible and worth the effort to do so, make tests of legacy feature:
+  * Copy (or cut, depending on what the feature is) and paste tests that use old API and label as `legacy` (e.g. `legacy_layout`). Depending on how important/widespread the change is, this might require copy and pasting a single file or several tests spread throughout different files across the test codebase. Don't `pytest.mark.parameterize` tests to check old and new API, just copy and paste instead. This will make it easier to remove the legacy features in future without needing to rewrite tests.
+  * Write new tests to check `FutureWarning` is emitted where expected
+  * Filter out `FutureWarning` to make legacy tests pass as before
 * Update all other tests to use new API until no `FutureWarning`s are raised. Any ignores still required should be done in minimal way and not using global ignore.
 * There's never any need to test for _absence_ of deprecation warning since tests will automatically fail if unexpected warnings are raised as all warnings are elevated to error by default.
 
