@@ -56,20 +56,13 @@ Here's the simplified callback flow when the page loads or refreshes:
 2. **Client-side persistence is applied.**
 3. **If there are `show_in_url` controls:**  
    - URL query parameter and control values update each other (URL params take the precedence in this process).
-4. **If control values (like Slider/RangeSlider) come from the URL:**  
-   - `update_slider_values` / `update_range_slider_values` sync the numeric text input fields.  
-5. **Dropdown and checklist "select all" sync after the URL**  
-   - `update_dropdown_select_all` and `update_checklist_select_all` trigger to sync the `select-all` option in case the control `value` is changed through the URL.
-6. **HTTP: `on page load`**  
+4. **HTTP: `on page load`**  
    - Dynamic placeholder components turn into a loading state.  
    - All current control values are sent to the server.  
    - All dynamic components get updated and replace the earlier placeholders.  
    - Dynamic Vizro models return output from their `__call__` method.  
    - This step may take time because it loads and processes the data frame.  
    - It updates dynamic content (e.g. charts, cards, or control options).  
-7. **Dropdown and checklist "select all" sync again after the OPL**  
-   - `update_dropdown_select_all` and `update_checklist_select_all` trigger to sync the `select-all` option in case the control `options` is changed.
-
 
 ## How to run a Vizro app
 
